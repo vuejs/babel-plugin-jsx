@@ -54,10 +54,39 @@ export function checkIsComponent(
 
   return (
     !state.opts.isCustomElement?.(tag) &&
-    shouldTransformedToSlots(tag) &&
+    shouldTransformedToSlots(resolveVueBuiltinName(path, tag)) &&
     !isHTMLTag(tag) &&
     !isSVGTag(tag)
   )
+}
+
+/**
+ * Resolves a JSX tag that is an aliased import of a Vue built-in
+ * (e.g. `import { Fragment as F } from 'vue'`) to the built-in's name,
+ * so aliased `Fragment` and `KeepAlive` are recognized like the
+ * unaliased tags. Returns the tag unchanged in every other case.
+ */
+function resolveVueBuiltinName(
+  path: NodePath<t.JSXOpeningElement>,
+  tag: string,
+): string {
+  const binding = path.scope.getBinding(tag)
+  if (!binding || binding.kind !== 'module') {
+    return tag
+  }
+  const importPath = binding.path
+  if (
+    !importPath.isImportSpecifier() ||
+    (importPath.parent as t.ImportDeclaration).source.value !== 'vue'
+  ) {
+    return tag
+  }
+  const { imported } = importPath.node
+  const importedName =
+    imported.type === 'Identifier' ? imported.name : imported.value
+  return importedName === FRAGMENT || importedName === KEEP_ALIVE
+    ? importedName
+    : tag
 }
 
 /**

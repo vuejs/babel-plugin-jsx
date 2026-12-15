@@ -189,6 +189,22 @@ function transpile(source: string, options: VueJSXPluginOptions = {}) {
     `,
   },
   {
+    name: 'aliased import specifier `Fragment`',
+    from: `
+      import { Fragment as FragmentA } from 'vue';
+
+      <FragmentA>123</FragmentA>
+    `,
+  },
+  {
+    name: 'aliased import specifier `Keep Alive`',
+    from: `
+      import { KeepAlive as KA } from 'vue';
+
+      <KA>123</KA>
+    `,
+  },
+  {
     name: 'use "@jsx" comment specify pragma',
     from: `
       /* @jsx custom */
