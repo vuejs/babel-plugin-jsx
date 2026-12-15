@@ -1,5 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`aliased import specifier \`Fragment\` > aliased import specifier \`Fragment\` 1`] = `
+"import { Fragment as FragmentA, createTextVNode as _createTextVNode, createVNode as _createVNode } from 'vue';
+_createVNode(FragmentA, null, [_createTextVNode(\"123\")]);"
+`;
+
+exports[`aliased import specifier \`Keep Alive\` > aliased import specifier \`Keep Alive\` 1`] = `
+"import { KeepAlive as KA, createTextVNode as _createTextVNode, createVNode as _createVNode } from 'vue';
+_createVNode(KA, null, [_createTextVNode(\"123\")]);"
+`;
+
 exports[`_Fragment already imported > _Fragment already imported 1`] = `
 "import { Fragment as _Fragment, Fragment as _Fragment2, createTextVNode as _createTextVNode, createVNode as _createVNode } from 'vue';
 const Root1 = () => _createVNode(_Fragment2, null, [_createTextVNode("root1")]);
